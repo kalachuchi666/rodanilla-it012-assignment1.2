@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operating System Mind Map</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.instruction {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.mindmap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Main OS node */
+
+.node {
+    position: relative;
+    cursor: pointer;
+    border: 2px solid #38bdf8;
+    background: #1e293b;
+    padding: 16px 25px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    transition: .25s;
+    min-width: 180px;
+}
+
+.node:hover,
+.node:focus-visible {
+    background: #075985;
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #38bdf855;
+    outline: none;
+}
+
+.node h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.node small {
+    color: #bae6fd;
+}
+
+/* Tooltip */
+
+.tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 10;
+    width: 230px;
+    background: #020617;
+    border: 1px solid #38bdf8;
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: .2s;
+    pointer-events: none;
+}
+
+.node:hover .tooltip,
+.node:focus-visible .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Connecting line */
+
+.connector {
+    width: 2px;
+    height: 30px;
+    background: #38bdf8;
+}
+
+/* Applications and hardware */
+
+.layer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Kernel section */
+
+.kernel {
+    border: 2px solid #10b981;
+    background: #064e3b;
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    text-align: center;
+}
+
+.kernel h2 {
+    color: #6ee7b7;
+    margin-bottom: 8px;
+}
+
+.kernel p {
+    color: #a7f3d0;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.kernel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.kernel-node {
+    border: 1px solid #34d399;
+    background: #065f46;
+    border-radius: 10px;
+    padding: 18px 10px;
+    color: white;
+    cursor: pointer;
+    transition: .25s;
+    position: relative;
+}
+
+.kernel-node:hover,
+.kernel-node:focus-visible {
+    background: #047857;
+    transform: scale(1.04);
+    outline: 2px solid #6ee7b7;
+}
+
+.kernel-node h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.kernel-node small {
+    color: #a7f3d0;
+    font-size: 11px;
+}
+
+/* Details panel */
+
+.details {
+    margin-top: 35px;
+    padding: 25px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    min-height: 145px;
+}
+
+.details h2 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.details p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.details .hint {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Buttons */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+button.action {
+    background: #0284c7;
+    border: none;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button.action:hover {
+    background: #0369a1;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .kernel-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .node {
+        min-width: 150px;
+    }
+}
+
+@media(max-width: 400px) {
+    .kernel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Operating System Mind Map</h1>
+    <p>RODANILLA, MARK ROUGENE P. IT012 - IT22S9</p>
+</header>
+
+<div class="container">
+
+    <p class="instruction">
+        Hover over any node to see a short description.
+        Click a node to learn more!
+    </p>
+
+    <div class="mindmap">
+
+        <!-- OPERATING SYSTEM -->
+
+        <button class="node"
+        data-title="Operating System (OS)"
+        data-description="An Operating System is system software that manages computer hardware and software resources. It acts as a bridge between users, applications, and hardware. Examples include Windows, Linux, macOS, Android, and iOS.">
+
+            <h3>💻 OPERATING SYSTEM</h3>
+            <small>Main system software</small>
+            <span class="tooltip">The OS manages the entire computer and connects applications with hardware.</span>
+        </button>
+
+        <div class="connector"></div>
+
+        <!-- APPLICATIONS -->
+
+        <div class="layer">
+
+            <button class="node"
+            data-title="User and Applications"
+            data-description="Applications are programs that users interact with, such as web browsers, games, music players, and word processors. They request services from the operating system to perform tasks.">
+
+                <h3>🖥️ Applications</h3>
+                <small>Chrome • Word • Games</small>
+                <span class="tooltip">Programs that allow users to perform different tasks.</span>
+            </button>
+
+            <button class="node"
+            data-title="System Calls"
+            data-description="System calls are the interface between applications and the kernel. They allow programs to request services such as opening files, reading data, writing data, and creating processes.">
+
+                <h3>⚙️ System Calls</h3>
+                <small>Requests to the kernel</small>
+                <span class="tooltip">Allows applications to request operating system services.</span>
+            </button>
+
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- KERNEL -->
+
+        <section class="kernel">
+
+            <h2>🧠 THE KERNEL</h2>
+            <p>The core of the operating system. It manages hardware and system resources.</p>
+
+            <div class="kernel-grid">
+
+                <button class="kernel-node"
+                data-title="Process Management"
+                data-description="Process Management controls the execution of running programs. It creates and terminates processes, schedules CPU time, manages multitasking, and handles process states. Example: Running Chrome and Spotify simultaneously.">
+
+                    <h3>🔄 Process Management</h3>
+                    <small>Controls running programs</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="Memory Management"
+                data-description="Memory Management controls how RAM is allocated and used. It gives memory to running programs, frees unused memory, manages virtual memory, and protects the memory of different processes.">
+
+                    <h3>💾 Memory Management</h3>
+                    <small>Manages RAM</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="File System Management"
+                data-description="The File System organizes and manages files and folders. It handles creating, reading, writing, deleting, and organizing files, as well as controlling file permissions.">
+
+                    <h3>📁 File System</h3>
+                    <small>Manages files and folders</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="Device Drivers"
+                data-description="Device drivers are software components that allow the operating system to communicate with hardware devices such as keyboards, printers, graphics cards, and storage devices.">
+
+                    <h3>🔌 Device Drivers</h3>
+                    <small>Communicates with hardware</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="Input and Output Management"
+                data-description="I/O Management handles the transfer of data between the computer and external devices. It manages input from keyboards and mice and output to monitors, printers, and storage devices.">
+
+                    <h3>↔️ I/O Management</h3>
+                    <small>Handles input and output</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="Security and Protection"
+                data-description="Security and Protection prevents unauthorized access to system resources. It handles user permissions, authentication, process isolation, and protection of important system data.">
+
+                    <h3>🛡️ Security</h3>
+                    <small>Protects system resources</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="Networking Management"
+                data-description="Networking Management handles communication between computers and networks. It manages network connections, sends and receives data, and works with network protocols and hardware interfaces.">
+
+                    <h3>🌐 Networking</h3>
+                    <small>Manages network connections</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="Interrupt Handling"
+                data-description="Interrupt handling allows the kernel to respond to signals from hardware and software. For example, a keyboard generates an interrupt when a key is pressed, allowing the system to respond to that event.">
+
+                    <h3>⚡ Interrupt Handling</h3>
+                    <small>Responds to system signals</small>
+                </button>
+
+                <button class="kernel-node"
+                data-title="CPU Scheduling"
+                data-description="CPU scheduling determines which process gets access to the CPU and for how long. It helps the operating system share processing time efficiently among multiple programs.">
+
+                    <h3>🖥️ CPU Scheduling</h3>
+                    <small>Distributes CPU time</small>
+                </button>
+
+            </div>
+        </section>
+
+        <div class="connector"></div>
+
+        <!-- HARDWARE -->
+
+        <div class="layer">
+
+            <button class="node"
+            data-title="Computer Hardware"
+            data-description="Hardware refers to the physical parts of a computer. These include the CPU, RAM, storage devices, keyboard, mouse, monitor, and network interface. The operating system coordinates their use through the kernel and device drivers.">
+
+                <h3>🖥️ HARDWARE</h3>
+                <small>CPU • RAM • SSD • Devices</small>
+                <span class="tooltip">The physical components of a computer controlled through the OS.</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- INFORMATION PANEL -->
+
+    <div class="details" id="details">
+        <h2 id="detailTitle">Welcome to the Mind Map!</h2>
+        <p id="detailDescription">
+            Select or hover over a component above to explore how it works.
+            Start with the Operating System or explore the Kernel components.
+        </p>
+    </div>
+
+    <div class="actions">
+        <button class="action" onclick="resetDetails()">Reset Information</button>
+        <button class="action" onclick="showOverview()">Show OS Overview</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>Operating System Interactive Mind Map</p>
+    <p>Created using HTML, CSS, and JavaScript</p>
+</footer>
+
+<script>
+
+// Function to display component information
+function showDetails(title, description) {
+
+    document.getElementById("detailTitle").textContent = title;
+
+    document.getElementById("detailDescription").textContent =
+        description;
+
+}
+
+// Get all mind map nodes
+const nodes = document.querySelectorAll(".node, .kernel-node");
+
+// Add events to every node
+nodes.forEach(function(node) {
+
+    // Mouseover event
+    node.addEventListener("mouseover", function() {
+
+        showDetails(
+            node.dataset.title,
+            node.dataset.description
+        );
+
+    });
+
+    // Click event
+    node.addEventListener("click", function() {
+
+        showDetails(
+            node.dataset.title,
+            node.dataset.description
+        );
+
+    });
+
+    // Keyboard focus event
+    node.addEventListener("focus", function() {
+
+        showDetails(
+            node.dataset.title,
+            node.dataset.description
+        );
+
+    });
+
+});
+
+// Function to reset the information panel
+function resetDetails() {
+
+    document.getElementById("detailTitle").textContent =
+        "Welcome to the Mind Map!";
+
+    document.getElementById("detailDescription").textContent =
+        "Select or hover over a component above to explore how it works. Start with the Operating System or explore the Kernel components.";
+
+}
+
+// Function to show OS overview
+function showOverview() {
+
+    showDetails(
+        "Operating System Overview",
+        "An Operating System manages all the resources of a computer. It connects users and applications to hardware. Its kernel manages processes, memory, files, devices, security, and communication. All these components work together to make the computer function properly."
+    );
+
+}
+
+</script>
+
+</body>
+</html>
